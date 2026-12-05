@@ -1,4 +1,6 @@
 # 本 fork 的修改说明
+
+
 本仓库 fork 自 [Lemo-Opuscar by Lemomo (LemoLab)](https://github.com/lemomo-ai/lemo-opuscar)。文档适用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，代码适用 MIT（详见 `LICENSE`）。以下文件已被修改：
 
 - `plugin/skills/lemo-opuscar/SKILL.md`：改为中文说明，扩充中文触发词（B站/抖音/小红书、MV、口播配画面等），增加"按需读指南"的省 token 规则，设定个人默认值（默认中文、横竖屏画幅、edge-tts 中文配音、以口播时间轴为准）。
