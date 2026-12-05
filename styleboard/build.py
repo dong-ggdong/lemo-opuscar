@@ -207,7 +207,7 @@ def style_index():
 
 
 def style_list():
-    """AGENTS.md, between <!-- style-list:start --> and <!-- style-list:end -->: the full list an agent shows a user who has not picked a style."""
+    """STYLE-LIST.md, between <!-- style-list:start --> and <!-- style-list:end -->: the full list an agent shows a user who has not picked a style."""
     out = [f'All {sum(1 for x in styles if x["stylemd"])} styles · 全部风格:', '']
     for cn, en in cats:
         group = [x for x in styles if x['cat'] == cn and x['stylemd']]
@@ -219,7 +219,7 @@ def style_list():
 
 if not site:
     open(os.path.join(ROOT, 'styles', 'README.md'), 'w', encoding='utf-8').write(style_index())
-    p = os.path.join(ROOT, 'AGENTS.md')
+    p = os.path.join(ROOT, 'STYLE-LIST.md')
     t = open(p, encoding='utf-8').read()
     t2 = re.sub(r'(<!-- style-list:start -->\n).*?(<!-- style-list:end -->)', lambda m: m.group(1) + style_list() + m.group(2), t, flags=re.S)
     if t2 != t: open(p, 'w', encoding='utf-8').write(t2)
