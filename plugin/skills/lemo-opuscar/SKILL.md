@@ -21,7 +21,17 @@ description: 用纯代码导演并制作短片（不用视频生成模型），�
   - 搭页面 / `build.sh` → TECHNIQUE §2–3；配音 → TECHNIQUE §4；配乐 → §5；音效混音 → §6；字幕 → §7
   - 自检交付 → DIRECTOR §10–11 + TECHNIQUE §8；有地图 → DIRECTOR §13；版权 → DIRECTOR §12、TECHNIQUE §11
 - 具体命令参数查 `$LIB/core/README.md`，用 grep 找相关段落，不要通读。
-- 用户没选风格时才需要 AGENTS.md 里的完整风格列表；选定后就不要再引用它。
+- 用户没选风格时才读 `$LIB/STYLE-LIST.md`；选定后就不要再引用它。
+
+## 选风格：每次都给图
+
+只要在挑风格或换风格，就**发图给用户选**，不要只列文字（细则见 `$LIB/AGENTS.md`，"Finding the style"）。图都在 `$LIB/styles/picker/`：
+- `tiles/<编号>-<slug>.jpg`：每种风格一张卡片，用来发你推荐的 2–3 种；
+- `overview.jpg`：全部 99 种的总览图，带编号；
+- `01-….jpg` 到 `15-….jpg`：分类大图，用户想看某一类时发；
+- `README.md`：编号对应的 slug、中英文名、分类、适用场景。用户回复"23"或"选 23"时，在这里查编号。
+
+有能发文件的工具（如 `SendUserFile`，`display: "render"`）就直接发图；没有的话，在 macOS 上用 `open <图片路径>` 在预览里打开，并给出绝对路径。每次最多发 5 张。
 
 ## 本版默认值（用户另有要求时以用户为准）
 

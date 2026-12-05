@@ -39,13 +39,17 @@ Read the other guides **by section, when the step needs it** (`grep -n '^## '` f
 
 ## Finding the style
 
-Users name a style by its gallery name in English or Chinese ("Impasto Oil Painting", "油画厚涂") or its folder (`impasto`). Look it up in [`styles/README.md`](styles/README.md) (grep). If nothing matches clearly, show the closest two or three and ask.
+Users name a style by its gallery name in English or Chinese ("Impasto Oil Painting", "油画厚涂"), its folder (`impasto`), or **its number on the picker images**. Look it up in [`styles/picker/README.md`](styles/picker/README.md) (number, names, slug, category, picture paths, uses; grep it) or [`styles/README.md`](styles/README.md). If nothing matches clearly, show the closest two or three, with their cards, and ask.
+
+**Choose with pictures.** Whenever the user picks or changes a style, show pictures, not only names. The pictures are in `styles/picker/` of the library: `overview.jpg` (all styles, numbered), one sheet per category (`01-edit-documentary.jpg` … `15-data-maps.jpg`), and one card per style (`tiles/<NN>-<slug>.jpg`). Show them this way:
+- With a tool that sends files to the user (e.g. `SendUserFile`, `display: "render"`), send them as images. Otherwise, on macOS run `open <files>` (Preview) and also give the absolute paths; elsewhere give the paths.
+- Send at most 5 images at a time, so the chat stays readable.
 
 If no style is picked:
-- Suggest two or three that fit the topic; list the user's own styles first, under "My styles" / "我的风格".
-- Read [`STYLE-LIST.md`](STYLE-LIST.md) and show the full list in your own message, in the user's language only, without dropping, merging or renaming anything.
-- Link the gallery, where every style has its demo: https://lemomo-ai.github.io/lemo-opuscar/
-- Ask them to type the name, as plain text (not `AskUserQuestion`, whose few options would hide the list).
+1. Pick two or three that fit the topic (use the `Uses` column) and send **their cards** together, each with its number, name and one line on why it fits. List the user's own styles first, under "My styles" / "我的风格" (they have no cards; name them).
+2. Also send `overview.jpg`, saying they can reply with any number, or ask for a category to see it larger (then send that category's sheet).
+3. Read [`STYLE-LIST.md`](STYLE-LIST.md) and show the full list in your own message too, in the user's language only, without dropping, merging or renaming anything; and link the gallery, where every style has its demo film: https://lemomo-ai.github.io/lemo-opuscar/
+4. Ask them to reply with a number or a name, as plain text (not `AskUserQuestion`, whose few options would hide the rest).
 
 ## Workflow
 
